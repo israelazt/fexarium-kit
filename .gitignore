@@ -1,0 +1,12 @@
+target/
+.cargo/config.toml
+.idea/
+.vscode/
+.vs/
+Thumbs.db
+.DS_Store
+.claude/
+
+# Only the code is published.
+docs/
+CLAUDE.md
