@@ -103,3 +103,26 @@ Each one has its own guide with sizes, states and tokens.
 - Everything works with the keyboard. Single-letter shortcuts do nothing while typing in a field.
 - Nothing is cut off at 100, 125 and 150 % Windows scaling, in any supported language.
 - In narrow windows, columns and footers wrap; text is never shrunk and actions are never cut.
+
+## Rules carried from the apps
+
+- **Colour never informs on its own.** A state also has a word, a weight, a bar or a shape.
+- **Nothing moves when a state changes.** Labels are measured in their heaviest weight, bars have their room reserved and figures are tabular.
+- **A control that does not answer looks it:** no hover, no focus, `text_secondary`.
+- **A layer that hides** leaves after 3 s towards its nearest edge in 220 ms, takes no input while leaving, and stays while dragged or focused.
+- **A notice never asks for the focus.** A toast takes no clicks.
+- **Narrow windows:** the status goes before the modes, and footers take two rows before an action is cut.
+
+## In the code
+
+| In this guide | In Rust |
+|---|---|
+| Colour tokens | `fx_tokens::Palette`, `DARK`, `LIGHT` |
+| Spaces, heights, strokes | `fx_tokens::scale` |
+| Text styles | `fx_tokens::DISPLAY` … `TERMINAL` |
+| Motion | `fx_tokens::motion`, `fx_arena::motion` |
+| Primary and secondary text | `fx_draw::text::stack`, `fx_arena::two_lines` |
+| Keyboard focus | `fx_arena::FocusRing`, `focus_outline` |
+| Components | `fx_arena::<Name>`, `fx_shell::<Name>` (each guide ends with its `Code:` line) |
+
+`tokens.json` is the source of the generated Rust: change it there and run `python tools/tokens.py`.

@@ -1,6 +1,6 @@
 # Contributing to Fexarium Kit
 
-Thanks for wanting to help. The kit is young: the first code is on its way.
+Thanks for wanting to help. The kit is young, and its API may still change.
 
 ## What is welcome
 
@@ -21,7 +21,7 @@ Thanks for wanting to help. The kit is young: the first code is on its way.
 3. Tests are named as sentences that state a behaviour (`a_disabled_control_is_never_focused`).
 4. Functions under 50 lines, files under 400. Split them instead of silencing the lint.
 5. Every public item has a doc comment saying what it is.
-6. A change that can move a pixel includes the `fx-gallery` pages before and after.
+6. A change that moves a pixel updates the reference images (`cargo run -p fx-gallery -- --out design/shots`, and again with `--theme light`) and shows them before and after.
 
 ## License
 

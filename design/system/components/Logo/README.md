@@ -7,3 +7,5 @@ Each app's mark: the slanted initial with three mint stripes, taken as-is from t
 - **Dark** (white `logo` + mint `accent_text`) on dark backgrounds and panels. **Light** (`logo` #0A121A + `accent_text` #00583F) on light themes. **Mono** in `currentColor` for a single ink.
 - It is the only Fexarium piece with diagonals. Its slant is never copied into buttons, panels or separators.
 - Clear space around it: at least half the logo's height.
+
+Code: `fx_arena::Logo`

@@ -11,3 +11,5 @@ A solid 1rem square next to a source's name that tells its state.
 
 - Always with text: colour never informs on its own.
 - It is a square, not a circle or an octagon.
+
+Code: `fx_arena::StatusDot`

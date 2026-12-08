@@ -6,3 +6,5 @@ Text input and search.
 - Search puts the 16px `search` icon in `text_secondary` in front.
 - A visible label above in `data` `text_secondary`, or an `aria-label` when the context makes it obvious.
 - Rename in place: the field replaces the text and the button becomes "Done".
+
+Code: `fx_arena::Field`

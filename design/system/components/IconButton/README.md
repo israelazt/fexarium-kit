@@ -7,3 +7,5 @@ An icon-only button at the size Windows uses: a 16px Lucide icon and an accessib
 - No background, `text` colour. On hover, a `panel2` background (the icon alone at 75 % opacity).
 - Focus: a `stroke_field` outline in the control's own text colour, inset.
 - Always with an `aria-label` in the app's language.
+
+Code: `fx_arena::IconButton`

@@ -2,7 +2,11 @@
 
 A small, fast immediate-mode UI kit for Rust, with an opinionated design system called **Arena**: straight rectangles, no shadows, Saira Condensed, Lucide icons, and a 4 px bar for whatever is active. It is the shared interface of the [Fexarium](https://github.com/israelazt/fexarium) apps, and it is meant to be useful to anyone else too.
 
-> **Status: design only.** There is no code yet. The crates below are the agreed architecture; the first release will be `0.1.0` on crates.io.
+> **Status: `0.1.0` in progress, not yet on crates.io.** The crates build, are tested and run; the API may still change before the first release. Until then, depend on a local checkout (see below).
+
+| Dark | Light |
+|---|---|
+| ![A window built with the kit, dark theme](design/shots/window-dark.png) | ![Data components, light theme](design/shots/data-light.png) |
 
 The design system (guide, tokens and one guide per component, with a static preview) is in [`design/system/`](design/system/README.md). It is the visual source of truth: the crates follow it.
 
@@ -17,11 +21,11 @@ The design system (guide, tokens and one guide per component, with a static prev
 | `fx-shell` | Layouts: a window frame, header (modes or tabs), status bar, side panel and action footer, which hand back the slots where your app draws |
 | `fx-paint-win` | A Windows painter: Direct2D and DirectWrite on a D3D11 texture or a window |
 | `fx-ui`, `fx-win` | The two crates you actually depend on: they re-export the rest |
-| `fx-gallery` | Every component as a PNG, in both themes and three scales (not published) |
+| `fx-gallery` | Every component in a window or as PNG, in both themes and at any scale (not published) |
 
 ## Goals
 
-- **Light.** The portable crates depend on nothing but `std`. The painter depends only on `windows`. The kit adds at most 400 KB to a release binary, about 205 KB of which are fonts.
+- **Light.** The portable crates depend on nothing but `std`. The painter depends only on `windows` and `windows-numerics`. The fonts are about 205 KB.
 - **Fast.** No allocations to build a frame that did not change, no repaint of an identical frame, 0 % CPU when idle, and cached text measurement.
 - **Easy to add.** Two dependencies, and one line to change to upgrade.
 - **Open.** Bring your own palette, or write your own painter (wgpu, Skia, another OS) against the same draw list.
@@ -32,27 +36,60 @@ The design system (guide, tokens and one guide per component, with a static prev
 - **No automatic layout engine.** Layouts are functions that split rectangles.
 - The included painter is **Windows only**. Everything else is portable.
 
-## Usage (from `0.1.0`)
+## Usage
+
+Until `0.1.0` is published, point at a checkout of this repository:
 
 ```toml
-# Your workspace's Cargo.toml
-[workspace.dependencies]
-fx-ui  = "0.1"
-fx-win = "0.1"
-```
-
-```toml
-# The crate that builds the interface        # The crate that talks to Windows
-fx-ui.workspace = true                        fx-win.workspace = true
-```
-
-To work against a local checkout of the kit, put this in your `.cargo/config.toml` (and keep that file out of git):
-
-```toml
-[patch.crates-io]
+[dependencies]
 fx-ui  = { path = "../fexarium-kit/crates/fx-ui" }
 fx-win = { path = "../fexarium-kit/crates/fx-win" }
+winit  = "0.30"   # or any way you have of making a window
 ```
+
+The smallest app is [`apps/fx-gallery/examples/minimal.rs`](apps/fx-gallery/examples/minimal.rs): copy it into `src/main.rs` and run it. It paints only when Windows asks, so it uses no CPU while idle.
+
+A component is a struct with what it shows, and a `draw` call:
+
+```rust
+let save = PrimaryAction {
+    title: "Save",
+    hint: Some("Ctrl+S"),
+    icon: ActionIcon::None,
+    recording: false,
+    target: Target::Save, // your own type
+};
+save.draw(&mut frame, &painter, &theme, area, State::IDLE);
+// later, on a click:
+match hit_at(&frame.hits, x, y) { Some(Target::Save) => save_it(), _ => {} }
+```
+
+- **Icons** are [Lucide](https://lucide.dev). The kit does not ship the font: cut your own with `python tools/subset_fonts.py icons --out lucide.ttf` (add your sources with `--icons-from`) and give its bytes to the painter.
+- **Features:** `mono` (Iosevka Charon Mono, for code) and `extended-scripts` (Greek and Cyrillic), on both `fx-ui` and `fx-win`.
+- **Your own colours:** change fields of `Theme::palette`. [`custom_theme.rs`](apps/fx-gallery/examples/custom_theme.rs) checks the contrast, and `fx-gallery --palette <file>` shows every component with them.
+- **Logos:** `python tools/svg_points.py logo.svg` turns a drawing made of straight lines into a `LogoArt`.
+
+## Seeing it
+
+```sh
+cargo run --release -p fx-gallery                    # a window with every component
+cargo run --release -p fx-gallery -- --out shots     # one PNG per page
+cargo run --release -p fx-gallery --example minimal
+```
+
+## Measured
+
+On the maintainer's PC (Windows 11, discrete graphics card), 2026-12-07:
+
+| What | Result |
+|---|---|
+| Building the draw list of a gallery page (65 to 227 commands) | 9 to 18 µs (p99) |
+| Painting a page at 2560 × 1440 | 0.2 to 0.5 ms of CPU (median), under 0.05 ms of GPU. Most pages stay under 0.9 ms (p99); three have spikes of about 2.4 ms |
+| A frame equal to the one before | about 1 µs (median), nothing sent to the GPU |
+| Allocations to build an unchanged frame | 0 |
+| Idle | 0 frames and 0 ms of CPU in 10 s |
+| Clean release build of the kit | 17 s |
+| First frame | about 14 ms of drawing, after about 240 ms creating the graphics device |
 
 ## License
 

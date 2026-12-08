@@ -12,3 +12,5 @@ Top bar of every Fexarium app: brand and modes on the left, status and window bu
 - Same position in every mode. Hidden in full screen.
 - The window can be dragged from the header.
 - Icon-only buttons always have an accessible name.
+
+Code: `fx_shell::Header`

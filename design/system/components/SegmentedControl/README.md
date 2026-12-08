@@ -6,3 +6,5 @@ A group of adjoining buttons to pick one value. Replaces drop-down lists when th
 - Selected: `accent` background and `on_accent` text. Unselected: `panel2` background and `text` text.
 - `aria-pressed` on each button and `role="group"` with a name on the container.
 - The change applies at once, with no Save button.
+
+Code: `fx_arena::SegmentedControl`

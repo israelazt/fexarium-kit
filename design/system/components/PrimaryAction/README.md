@@ -6,3 +6,5 @@ The largest piece on screen: the one primary action, in `accent`.
 - `accent` background, `on_accent` text. While recording: `rec` background and white text; the icon changes from a `circle` filled with `rec_dot` to a `square` filled with white.
 - On hover it rises 4px in 120 ms and returns on press. With reduced motion, no movement.
 - One per screen. Settings has none.
+
+Code: `fx_arena::PrimaryAction`
