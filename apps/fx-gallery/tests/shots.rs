@@ -7,9 +7,6 @@ use fx_gallery::pages::PAGES;
 use fx_gallery::shot;
 use fx_ui::tokens::Theme;
 
-/// Differences this small are antialiasing, not a change.
-const TOLERATED: u8 = 2;
-
 #[test]
 fn every_page_looks_like_its_reference() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../design/shots");
@@ -21,7 +18,7 @@ fn every_page_looks_like_its_reference() {
             let (now, width, height) = shot::render(&mut painter, &theme, page).expect(&name);
             let (then, w, h) = fx_win::load_png(&folder.join(&name)).expect(&name);
             let diff = fx_win::compare(&now, &then);
-            if (w, h) != (width, height) || diff.max_delta > TOLERATED {
+            if (w, h) != (width, height) || diff.pixels > 0 {
                 changed.push(format!("{name}: {diff:?}"));
             }
         }
