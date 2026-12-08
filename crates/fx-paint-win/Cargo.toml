@@ -1,0 +1,49 @@
+[package]
+name = "fx-paint-win"
+description = "The Windows painter of Fexarium Kit: Direct2D and DirectWrite on a Direct3D 11 texture or a window."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "direct2d", "directwrite", "immediate-mode", "windows"]
+categories = ["gui", "rendering"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-pc-windows-msvc"]
+
+[features]
+# Greek and Cyrillic with the bundled Inter.
+extended-scripts = ["fx-assets/extended-scripts"]
+# The bundled monospaced family.
+mono = ["fx-assets/mono"]
+# An allocation counter for tests.
+testing = []
+
+[dependencies]
+fx-draw.workspace = true
+fx-assets.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-numerics.workspace = true
+
+[dev-dependencies]
+fx-draw = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
