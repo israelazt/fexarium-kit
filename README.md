@@ -4,15 +4,17 @@ A small, fast immediate-mode UI kit for Rust, with an opinionated design system 
 
 > **Status: design only.** There is no code yet. The crates below are the agreed architecture; the first release will be `0.1.0` on crates.io.
 
+The design system (guide, tokens and one guide per component, with a static preview) is in [`design/system/`](design/system/README.md). It is the visual source of truth: the crates follow it.
+
 ## What is in it
 
 | Crate | What it gives you |
 |---|---|
 | `fx-draw` | The contract: rectangles, colours, fonts, a draw list, clickable areas and a `Measure` trait for text. No dependencies |
-| `fx-tokens` | The Arena style as data: dark and light palettes, a rem-based scale, the type scale. You can bring your own palette |
-| `fx-assets` | Saira Condensed and the list of Lucide icons the components use, with their licenses |
-| `fx-arena` | Components: button, switch, slider, segmented control, field, list row, status dot, toasts, keyboard focus |
-| `fx-shell` | Layouts: a window frame, header (modes or tabs), footer and panels, which hand back the slots where your app draws |
+| `fx-tokens` | The Arena style as data, generated from the design system in `design/system/`: dark and light palettes, a rem-based scale, the type scale and motion. You can bring your own palette |
+| `fx-assets` | Saira Condensed (and, optionally, Iosevka Charon Mono) and the list of Lucide icons the components use, with their licenses |
+| `fx-arena` | The components of the design system: primary action, buttons, segmented control, switch, field, select, slider, list row, toast, fault banner, badge, status dot, card, meter, progress, section title and logo, with keyboard focus |
+| `fx-shell` | Layouts: a window frame, header (modes or tabs), status bar, side panel and action footer, which hand back the slots where your app draws |
 | `fx-paint-win` | A Windows painter: Direct2D and DirectWrite on a D3D11 texture or a window |
 | `fx-ui`, `fx-win` | The two crates you actually depend on: they re-export the rest |
 | `fx-gallery` | Every component as a PNG, in both themes and three scales (not published) |

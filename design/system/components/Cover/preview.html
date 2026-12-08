@@ -1,0 +1,29 @@
+<!-- @dsCard height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background)}
+.c{position:relative;width:960px;height:300px;background:var(--background);overflow:hidden;font-family:var(--font-ui)}
+.accent{fill:var(--accent)}.panel{fill:var(--panel)}.panel2{fill:var(--panel2)}.mark{fill:var(--accent_text)}.fault{fill:var(--fault)}.rec{fill:var(--rec)}
+.nm{position:absolute;left:48px;bottom:48px;max-width:440px;display:flex;flex-direction:column;gap:16px}
+.nm h1{margin:0;font-size:88px;line-height:.92;font-weight:800;text-transform:uppercase;color:var(--text)}
+.nm p{margin:0;font-size:14px;font-weight:600;color:var(--text_secondary)}
+</style>
+<div class="c">
+<svg aria-hidden="true" width="960" height="300" viewBox="0 0 960 300" style="position:absolute;inset:0">
+<!-- blocks: accent 192x160, panel 160x112, panel2 128x112, panel 288x96, fault 32x32, rec 32x32; all corners square (0px)
+     arrangement: a flush modular grid from x=512 bleeding off the top and right, like the header pieces separated by background gaps of 16px
+     pattern: geometric, modular, dense UI -> tiles, each panel tile carries the 4px accent_text bottom bar (stroke_mark), the family's active mark
+     steps: space_1 16px gaps, space_2 32px, space_3 48px, space_6 96px; radius square 0px -->
+<rect class="accent" x="512" y="-16" width="192" height="160"></rect>
+<rect class="panel" x="720" y="-16" width="160" height="112"></rect><rect class="mark" x="720" y="92" width="160" height="4"></rect>
+<rect class="panel2" x="896" y="-16" width="128" height="112"></rect>
+<rect class="panel" x="720" y="112" width="304" height="96"></rect><rect class="mark" x="720" y="204" width="96" height="4"></rect>
+<rect class="panel" x="512" y="160" width="192" height="48"></rect>
+<rect class="panel2" x="512" y="224" width="96" height="96"></rect><rect class="mark" x="512" y="316" width="96" height="4"></rect>
+<rect class="panel" x="624" y="224" width="400" height="96"></rect>
+<rect class="fault" x="832" y="256" width="32" height="32"></rect>
+<rect class="rec" x="880" y="256" width="32" height="32"></rect>
+<rect class="accent" x="640" y="256" width="32" height="32"></rect><rect class="panel2" x="688" y="256" width="128" height="32"></rect>
+</svg>
+<div class="nm"><h1>Fexarium<br>Kit</h1><p>Rectangles, a 4px bar and mint: what every app in the family shares.</p></div>
+</div>

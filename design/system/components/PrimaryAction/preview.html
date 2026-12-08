@@ -1,0 +1,22 @@
+<!-- @dsCard group="Actions" height=240 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+.pa{min-height:6rem;padding:0 2rem;border:0;text-align:left;display:flex;align-items:center;gap:1rem;transition:transform .12s ease-out}
+.pa:hover{transform:translateY(-4px)}.pa:active{transform:none}
+.t{font-size:3rem;font-weight:800;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.pa{transition:none}.pa:hover{transform:none}}
+</style>
+<div class="r">
+<button class="pa" style="background:var(--accent);color:var(--on_accent)"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg><span class="pair"><span class="t">Export</span><span style="font-size:1rem">Clean WAV, Ctrl+E</span></span></button>
+<button class="pa" style="background:var(--accent);color:var(--on_accent)"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="var(--rec_dot)" stroke="var(--rec_dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z"></path></svg><span class="pair"><span class="t">Record</span><span style="font-size:1rem">Ctrl+R</span></span></button>
+<button class="pa" style="background:var(--rec);color:#FFFFFF"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path></svg><span class="pair"><span class="t" style="font-variant-numeric:tabular-nums">Stop</span><span style="font-size:1rem">0:12, Ctrl+R</span></span></button>
+</div>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Inputs" height=110 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+</style>
+<div class="r" style="align-items:center;gap:1rem"><label for="v">Game</label><input id="v" type="range" min="0" max="100" value="72" style="width:16rem;height:3rem;margin:0;accent-color:var(--accent_text)" oninput="o.textContent=this.value+' %'"><output id="o" style="width:4rem;font-variant-numeric:tabular-nums;font-size:1rem">72 %</output></div>

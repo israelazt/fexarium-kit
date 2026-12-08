@@ -1,0 +1,19 @@
+<!-- @dsCard group="Data" height=200 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+</style>
+<div style="padding:1rem 2rem;display:flex;flex-direction:column;gap:1rem;max-width:44rem">
+<div id="b" role="progressbar" aria-label="Files indexed" aria-valuemin="0" aria-valuemax="1284" aria-valuenow="812" style="height:2rem;display:flex;gap:2px"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums">812 of 1,284 files</span><span class="mut">4,377 symbols</span></div>
+<div aria-hidden="true" style="display:flex;gap:.5rem"><span style="width:3rem;height:.5rem;background:var(--accent_text)"></span><span style="width:3rem;height:.5rem;background:var(--text)"></span><span style="width:3rem;height:.5rem;background:var(--panel2)"></span></div>
+</div>
+<script>const b=document.getElementById('b');for(let i=0;i<40;i++){const s=document.createElement('span');s.style.cssText='flex:1;background:'+((i+1)/40<=812/1284?'var(--accent_text)':'var(--panel2)');b.appendChild(s);}</script>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Data" height=180 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+.cd{width:14rem;padding:1rem 2rem;display:flex;flex-direction:column;gap:.35rem}.cd>*,.cd>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.n{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+<div class="r">
+<div class="cd" style="background:var(--panel)"><span class="mut">Active notes</span><span class="n">42</span><span class="mut" style="font-size:1rem">Across 5 types</span></div>
+<button class="cd" style="border:0;text-align:left;background:var(--band);color:var(--warning_text)"><span>Stale</span><span class="n" style="display:flex;align-items:center;gap:1rem"><span>3</span><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg></span><span style="font-size:1rem">Their files changed</span></button>
+</div>

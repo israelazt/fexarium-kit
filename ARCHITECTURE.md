@@ -8,11 +8,11 @@ Defined on 2026-12-07 so that every Fexarium app, and anyone else, can share the
 
 | Crate | Is | Holds | Must not |
 |---|---|---|---|
-| `fx-draw` | The **contract** | `Rect`, `Rgba`, `Font`, `Align`, `Draw`, `DrawList { base, floating, text }`, `Frame { list, hits, next_wake }`, `Hit<T>`, `trait Measure`, text shortening. With the `testing` feature: `FakeMeasure`, `CountingAlloc`, `reference_lists()` | Depend on anything, know concrete colours or any app |
-| `fx-tokens` | The **style**, as data | `Palette` (`DARK`, `LIGHT`, or your own), `Theme`, the rem scale and its allowed sizes, `TextStyle` and the type scale, the `only_tokens_in` guard | Draw; depend on anything but `fx-draw` |
-| `fx-assets` | The **bytes** | Saira Condensed ×4, Inter Regular (feature `extended-scripts`), `KIT_ICONS` (the Lucide glyphs the kit uses), and their license texts | Hold logic |
-| `fx-arena` | The **components** | `State`, `FocusRing`, motion curves, button, segmented control, switch, slider, field, list row, status dot, record icon, toasts, fault notice, auto-hide | Decide what a press does; take app types or untranslated text |
-| `fx-shell` | The **layouts** | Window frame (`ShellSlots`, `Zone`), header (modes or tabs), footer, panel, card | Paint the app's content |
+| `fx-draw` | The **contract** | `Rect`, `Rgba`, `Font`, `Align`, `VAlign`, `Lines`, `Draw`, `DrawList { base, floating, text, points }`, `Frame { list, hits, access, next_wake }`, `Hit<T>`, `Access`, `trait Measure` (width, font metrics, wrapped height), text shortening and `stack` (the primary and secondary text rule). With the `testing` feature: `FakeMeasure`, `CountingAlloc`, `reference_lists()` | Depend on anything, know concrete colours or any app |
+| `fx-tokens` | The **style**, as data | `Palette` (`DARK`, `LIGHT`, or your own), `Theme`, the rem scale, heights and strokes, `TextStyle` and the ten text styles, `motion`, the `only_tokens_in` guard. Generated from `design/system/tokens.json` by `tools/tokens.py` | Draw; depend on anything but `fx-draw` |
+| `fx-assets` | The **bytes** | Saira Condensed ×4, Inter Regular (feature `extended-scripts`), Iosevka Charon Mono Regular (feature `mono`), `KIT_ICONS` (the Lucide glyphs the kit uses), and their license texts | Hold logic |
+| `fx-arena` | The **components** | `State`, `FocusRing`, motion curves, and the components of the design system: `PrimaryAction`, `SecondaryButton`, `IconButton`, `SegmentedControl`, `Switch`, `ListRow`, `Field`, `Select`, `Slider`, `Toast`, `FaultBanner`, `Badge`, `StatusDot`, `Card`, `Meter`, `Progress`, `SectionTitle`, `Logo` | Decide what a press does; take app types or untranslated text |
+| `fx-shell` | The **layouts** | Window frame (`ShellSlots`, `Zone`), `Header` (modes or tabs), `StatusBar`, `SidePanel`, the action footer | Paint the app's content |
 | `fx-paint-win` | The Windows **painter** | `Painter` (on the app's D3D11 texture, or `for_window`), `impl Measure` with a cache, `snapshot`, `compare` | Know the components. It is the only crate with `windows` and with `unsafe` |
 | `fx-ui` | Portable **facade** | `pub use` of draw, tokens, assets, arena and shell | Own code |
 | `fx-win` | Windows **facade** | `pub use` of `fx-paint-win` | Own code |
@@ -45,7 +45,7 @@ Arrows only point down. An app depends only on the facades: its interface crate 
 ## How a frame works
 
 1. The app builds its model, as usual.
-2. Its interface crate calls `fx_ui::shell::frame(area, …)`, which returns the `header`, `body` and `footer` slots. In each slot it draws with `fx_ui::arena` components, which write into a `Frame`: a `DrawList`, the app's `Hit<Target>`s and `next_wake`.
+2. Its interface crate calls `fx_ui::shell::frame(area, …)`, which returns the `header`, `body` and `footer` slots. In each slot it draws with `fx_ui::arena` components, which write into a `Frame`: a `DrawList`, the app's `Hit<Target>`s, the accessibility nodes and `next_wake`.
 3. Its Windows crate hands the `DrawList` to `fx_win::Painter::paint`. If the list equals the last one, the painter returns `Skipped` and does not touch the GPU.
 4. The app's loop sleeps until the next input or until `next_wake` (`ControlFlow::WaitUntil`).
 5. A click is resolved with `hit_at(&frame.hits, x, y)`, which returns the app's target. **What that target does is up to the app**, never the kit.
@@ -77,9 +77,9 @@ Arrows only point down. An app depends only on the facades: its interface crate 
 | I want… | It goes in |
 |---|---|
 | A new kind of drawing (another shape) | `fx-draw/src/draw.rs`, and how to paint it in `fx-paint-win`. Ask first: the contract is the most expensive thing to change |
-| A colour or a size | `fx-tokens`, never in a component |
+| A colour or a size | `design/system/tokens.json`, then `python tools/tokens.py`. Never in a component, never by hand in `generated.rs` |
 | A text style | `fx-tokens/src/type_scale.rs` |
-| A component | `fx-arena/src/<component>.rs`, with its tests and its `fx-gallery` page |
+| A component | Its guide in `design/system/components/<Name>/` first, then `fx-arena/src/<component>.rs`, with its tests and its `fx-gallery` page |
 | A layout (frame, header, footer, panel) | `fx-shell` |
 | An icon a component uses | `fx-assets::KIT_ICONS`, and in `fx-arena` by its name |
 | A colour or a screen of one app only | That app, not the kit |
@@ -88,4 +88,4 @@ Arrows only point down. An app depends only on the facades: its interface crate 
 
 ## Writing your own painter
 
-To be written when the painter exists. It will describe the full contract a painter must honour (paint order, the `floating` layer, text clipping and alignment, `Disc`, alpha, what `Measure` must return) and how to check a painter against `fx_draw::testing::reference_lists()`.
+To be written when the painter exists. It will describe the full contract a painter must honour (paint order, the `floating` layer, text clipping, where the baseline goes for `VAlign::Top` and `VAlign::Center`, wrapping, letter spacing and tabular figures, `Disc`, `Shape`, alpha, what `Measure` must return) and how to check a painter against `fx_draw::testing::reference_lists()`.

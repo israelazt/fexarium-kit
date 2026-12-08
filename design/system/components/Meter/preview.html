@@ -1,0 +1,16 @@
+<!-- @dsCard group="Data" height=120 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+</style>
+<div style="padding:1rem"><div style="min-height:6rem;box-sizing:border-box;padding:1rem 2rem;display:flex;align-items:center;gap:2rem;background:var(--panel)"><span id="l">Level</span>
+<div id="m" role="meter" aria-labelledby="l" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" style="flex:1;height:2rem;display:flex;gap:.5rem"></div><span style="width:12rem;font-size:1rem" class="mut">Good, near the limit</span></div></div>
+<script>const m=document.getElementById('m');for(let i=0;i<24;i++){const s=document.createElement('span');const on=(i+1)/24<=.75;s.style.cssText='flex:1;background:'+(on?(i>=21?'var(--rec_dot)':i>=17?'var(--fault)':'var(--accent)'):'var(--panel2)');m.appendChild(s);}</script>

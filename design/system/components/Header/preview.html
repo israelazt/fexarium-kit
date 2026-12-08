@@ -1,0 +1,30 @@
+<!-- @dsCard group="Structure" height=120 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.left{min-height:4rem;padding:0 2rem;display:flex;align-items:center;gap:2rem;background:var(--panel)}
+.brand{display:flex;align-items:center;gap:1rem;font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.mode{height:4rem;box-sizing:border-box;padding:0 2rem;border:0;border-bottom:4px solid transparent;background:transparent;color:var(--text_secondary)}
+.mode[aria-current="true"]{color:var(--text);font-weight:800;border-bottom-color:var(--accent_text)}
+.right{height:2rem;padding-left:2rem;display:flex;align-items:center;gap:1rem;background:var(--panel)}
+.ib{width:46px;height:2rem;padding:0;border:0;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center}
+.ib.close:hover{background:var(--close_hover);color:#FFFFFF}
+</style>
+<div style="padding:1rem">
+<header class="hd">
+<div class="left"><span class="brand"><svg aria-hidden="true" height="24" viewBox="0 0 184.6 100"><path fill="var(--logo)" d="M0 100 40 100 86.6 0 46.6 0ZM98 100 138 100 184.6 0 100.6 0 83.8 36 127.8 36Z"></path><path fill="var(--accent_text)" d="M54 100 84 100 100.8 64 70.8 64Z"></path></svg>Dictifex</span>
+<nav aria-label="Modes" style="display:flex"><button class="mode" aria-current="false">Record</button><button class="mode" aria-current="true">Edit</button></nav></div>
+<div class="right"><span class="mut" style="font-size:1rem;white-space:nowrap">48 kHz, 24-bit, mono</span>
+<span style="display:flex"><button class="ib" aria-label="Minimise"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path></svg></button><button class="ib" aria-label="Restore"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path></svg></button><button class="ib close" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span></div>
+</header>
+</div>
+<script>document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-current',String(x===b))));</script>

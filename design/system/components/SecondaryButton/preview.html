@@ -1,0 +1,21 @@
+<!-- @dsCard group="Actions" height=240 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+.sb{min-height:6rem;padding:0 2rem;border:0;background:var(--panel);color:var(--text);text-align:left;display:flex;align-items:center;gap:1rem;transition:transform .12s ease-out}
+.sb:hover{transform:translateY(-4px)}
+.mb{height:4rem;padding:0 2rem;border:0;background:var(--panel2);color:var(--text);font-size:1.25rem;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+@media (prefers-reduced-motion:reduce){.sb{transition:none}.sb:hover{transform:none}}
+</style>
+<div class="r">
+<button class="sb"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg><span class="pair"><span style="font-size:2rem;font-weight:800;text-transform:uppercase">Listen</span><span style="font-size:1rem" class="mut">Space</span></span></button>
+<button class="mb"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg>Verify</button><button class="mb"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 3h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"></path></svg>Retire</button>
+</div>

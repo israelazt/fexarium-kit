@@ -1,0 +1,21 @@
+<!-- @dsCard group="Navigation" height=260 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+.lr{width:24rem;height:4rem;box-sizing:border-box;padding:0 2rem;border:0;border-bottom:4px solid transparent;background:var(--panel);color:var(--text);text-align:left;display:flex;align-items:center;justify-content:space-between}
+.lr[aria-current="true"]{background:var(--panel2);border-bottom-color:var(--accent_text)}
+</style>
+<div class="r"><div style="display:flex;flex-direction:column;gap:.5rem">
+<button class="lr" aria-current="true"><span class="pair"><b style="font-size:1.5rem">Match</b><span style="font-size:1rem">3 layers</span></span><span style="font-size:1rem">F1</span></button>
+<button class="lr"><span class="pair"><b style="font-size:1.5rem">Break</b><span style="font-size:1rem">2 layers</span></span><span style="font-size:1rem">F2</span></button>
+<button class="lr"><span class="pair"><b style="font-size:1.5rem">Camera only</b><span style="font-size:1rem">1 layer</span></span><span style="font-size:1rem">F3</span></button>
+</div></div>
+<script>document.querySelectorAll('.lr').forEach(b=>b.onclick=()=>document.querySelectorAll('.lr').forEach(x=>x.setAttribute('aria-current',String(x===b))));</script>

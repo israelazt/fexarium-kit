@@ -1,0 +1,19 @@
+<!-- @dsCard group="Actions" height=110 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:wght@400;700&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-ui);font-weight:600;font-size:1.25rem}
+.r{padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.mono{font-family:var(--font-mono)}
+.mut{color:var(--text_secondary)}
+.pair{display:flex;flex-direction:column;gap:.35rem}
+.pair>*,.pair>*>*{line-height:1;text-box:trim-both cap alphabetic}
+.pair>.multi{line-height:1.25}
+button{font:inherit;cursor:pointer}
+
+.sw{width:10rem;height:3rem;border:0}
+</style>
+<div class="r">
+<button class="sw" aria-pressed="true" style="background:var(--accent);color:var(--on_accent)">Recorded</button>
+<button class="sw" aria-pressed="false" style="background:var(--panel2);color:var(--text)">Not recorded</button>
+<button class="sw" aria-disabled="true" style="background:var(--rec);color:#FFFFFF">Recording</button>
+</div>
