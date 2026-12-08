@@ -127,6 +127,9 @@ pub struct TextRun {
     pub valign: VAlign,
     /// One line or several.
     pub lines: Lines,
+    /// How many degrees the letters lean to the right, around the middle of the capitals. Only
+    /// the brand uses it.
+    pub slant_deg: u8,
 }
 
 impl TextRun {
@@ -138,6 +141,15 @@ impl TextRun {
             align: Align::Start,
             valign: VAlign::Center,
             lines: Lines::One,
+            slant_deg: 0,
+        }
+    }
+
+    /// Leaning `degrees` to the right.
+    pub const fn slanted(self, degrees: u8) -> Self {
+        Self {
+            slant_deg: degrees,
+            ..self
         }
     }
 

@@ -9,7 +9,7 @@ use windows::Win32::Graphics::Direct2D::{
     D2D1_DRAW_TEXT_OPTIONS_NONE, D2D1_ELLIPSE,
 };
 use windows::Win32::Graphics::DirectWrite::DWRITE_MEASURING_MODE_NATURAL;
-use windows_numerics::Vector2;
+use windows_numerics::{Matrix3x2, Vector2};
 
 use crate::text::{failed, Shape, TextEngine};
 use fx_draw::Measure;
@@ -30,6 +30,19 @@ fn rect(r: Rect) -> D2D_RECT_F {
         top: r.y as f32,
         right: r.right() as f32,
         bottom: r.bottom() as f32,
+    }
+}
+
+/// Moves what is above `pivot` to the right and what is below to the left: `lean` pixels for
+/// each pixel of height.
+fn leaning(lean: f32, pivot: f32) -> Matrix3x2 {
+    Matrix3x2 {
+        M11: 1.0,
+        M12: 0.0,
+        M21: -lean,
+        M22: 1.0,
+        M31: lean * pivot,
+        M32: 0.0,
     }
 }
 
@@ -100,23 +113,29 @@ impl Pen<'_> {
         // The sides are the area's; above and below there is room for accents and descenders.
         let room = i32::from(run.font.size_px) / 2;
         let top = baseline - metrics.ascent - room;
-        let clip = Rect::new(
-            area.x,
-            top,
-            area.w,
-            baseline + below_first + metrics.descent + room - top,
-        );
+        let height = baseline + below_first + metrics.descent + room - top;
+        // Leaning letters stick out of the sides.
+        let lean = f32::from(run.slant_deg).to_radians().tan();
+        let out = (lean * height as f32 / 2.0).ceil() as i32;
+        let clip = Rect::new(area.x - out, top, area.w + 2 * out, height);
+        let pivot = baseline as f32 - metrics.cap_height as f32 / 2.0;
         self.set(run.color);
         // SAFETY: plain calls on a live context, layout and brush; push and pop are paired.
         unsafe {
             self.context
                 .PushAxisAlignedClip(&rect(clip), D2D1_ANTIALIAS_MODE_ALIASED);
+            let mut upright = Matrix3x2::default();
+            self.context.GetTransform(&mut upright);
+            if run.slant_deg > 0 {
+                self.context.SetTransform(&(leaning(lean, pivot) * upright));
+            }
             self.context.DrawTextLayout(
                 origin,
                 &laid.layout,
                 self.brush,
                 D2D1_DRAW_TEXT_OPTIONS_NONE,
             );
+            self.context.SetTransform(&upright);
             self.context.PopAxisAlignedClip();
         }
         Ok(())

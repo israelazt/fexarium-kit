@@ -72,7 +72,10 @@ pub struct Header<'a, T> {
     pub focus: Option<HeaderPart>,
 }
 
-const LOGO_PX: f32 = 24.0;
+const LOGO_PX: f32 = 32.0;
+/// The lean of the name, in degrees: it follows the slanted logo beside it, with less of an
+/// angle so that it still reads well. Only the name leans.
+const BRAND_SLANT_DEG: u8 = 20;
 /// Narrower than this the status says nothing useful.
 const STATUS_MIN_REM: f32 = 4.0;
 
@@ -175,7 +178,7 @@ impl<T: Clone> Header<'_, T> {
         }
         let width = text_width(&mut f.list, m, t, self.brand, BRAND).min(left.right() - x);
         let name = Rect::new(x, left.y, width, left.h);
-        let run = TextRun::new(t.font(BRAND), t.palette.text);
+        let run = TextRun::new(t.font(BRAND), t.palette.text).slanted(BRAND_SLANT_DEG);
         label(&mut f.list, name, self.brand, BRAND, run);
         x += width + pad;
         self.draw_links(f, m, t, Rect::new(x, left.y, left.right() - x, left.h));

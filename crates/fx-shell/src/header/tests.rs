@@ -51,6 +51,18 @@ fn panels(f: &Frame<u32>) -> Vec<Rect> {
 }
 
 #[test]
+fn only_the_name_leans() {
+    let f = drawn(960);
+    let leaning: Vec<(&str, u8)> = f
+        .list
+        .texts()
+        .filter(|t| t.2.slant_deg > 0)
+        .map(|t| (t.1, t.2.slant_deg))
+        .collect();
+    assert_eq!(leaning, [("EXAMPLE", 20)]);
+}
+
+#[test]
 fn the_two_pieces_do_not_touch() {
     for width in [640, 960, 1920] {
         let f = drawn(width);
