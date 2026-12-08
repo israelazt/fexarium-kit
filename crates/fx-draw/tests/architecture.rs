@@ -243,3 +243,22 @@ fn only_the_logo_draws_polygons() {
     let found = offenders(&production, &[".shape(", ".shape_from("]);
     assert!(found.is_empty(), "polygons are for the brand:\n{found:#?}");
 }
+
+#[test]
+fn only_the_record_icon_draws_a_disc() {
+    // Apps with their own painter rely on this: what the kit sends as round is the record icon.
+    let production: Vec<(String, String)> = product_files()
+        .iter()
+        .filter(|(p, _)| {
+            p != "crates/fx-arena/src/primary_action.rs"
+                && !p.starts_with("crates/fx-draw/")
+                && !p.starts_with("crates/fx-paint-win/")
+        })
+        .map(|(p, t)| (p.clone(), before_the_tests_module(t).to_string()))
+        .collect();
+    let found = offenders(&production, &[".disc("]);
+    assert!(
+        found.is_empty(),
+        "only the record icon is round:\n{found:#?}"
+    );
+}
