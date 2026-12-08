@@ -5,6 +5,7 @@ Every release says what it brings and, when it breaks something, **what users mu
 ## 0.1.1 (unreleased)
 
 - The header writes the app's name leaning 20 degrees, next to its slanted logo, which is now 32 px high instead of 24.
+- The window buttons are the same as Luminifex's: 48 px wide, smaller icons, a wash of the text colour under the pointer and the `copy` icon to restore. **To upgrade:** cut your `lucide.ttf` again.
 - `TextRun` has a new field, `slant_deg`, and `TextRun::slanted`. **To upgrade:** code that builds a `TextRun` field by field adds `slant_deg: 0`; painters of your own lean the letters by it.
 
 ## 0.1.0 (2026-12-07)

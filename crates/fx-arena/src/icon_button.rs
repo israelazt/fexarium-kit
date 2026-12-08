@@ -24,7 +24,8 @@ impl WindowButton {
     pub const fn glyph(self) -> char {
         match self {
             Self::Minimize => icons::MINUS,
-            Self::Maximize | Self::Restore => icons::SQUARE,
+            Self::Maximize => icons::SQUARE,
+            Self::Restore => icons::COPY,
             Self::Close => icons::X,
         }
     }
@@ -35,9 +36,15 @@ impl WindowButton {
 pub enum IconKind {
     /// 32 × 32 px with a glyph of the app.
     App(char),
-    /// 46 × 32 px.
+    /// 48 × 32 px.
     Window(WindowButton),
 }
+
+/// The glyphs of the window buttons, in logical pixels: smaller than those of other controls.
+const WINDOW_GLYPH: f32 = 13.6;
+/// How much of the text colour washes minimise and maximise under the pointer, and while held.
+const HOVER_ALPHA: u8 = 41;
+const PRESSED_ALPHA: u8 = 71;
 
 /// A button with only an icon. The accessible name is not optional.
 #[derive(Debug, Clone, Copy)]
@@ -69,18 +76,30 @@ impl<T: Clone> IconButton<'_, T> {
         } else {
             p.text_secondary
         };
-        if state.hover && self.kind == IconKind::Window(WindowButton::Close) {
-            f.list.fill(area, p.close_hover);
-            ink = fx_tokens::WHITE;
-        } else if state.hover {
-            f.list.fill(area, p.panel2);
-            ink = motion::small_hover(ink, p.panel2, true);
-        }
-        let glyph = match self.kind {
-            IconKind::App(glyph) => glyph,
-            IconKind::Window(button) => button.glyph(),
+        let (glyph, size) = match self.kind {
+            IconKind::App(glyph) => {
+                if state.hover {
+                    f.list.fill(area, p.panel2);
+                    ink = motion::small_hover(ink, p.panel2, true);
+                }
+                (glyph, scale::ICON_SMALL)
+            }
+            IconKind::Window(button) => {
+                if state.hover && button == WindowButton::Close {
+                    f.list.fill(area, p.close_hover);
+                    ink = fx_tokens::WHITE;
+                } else if state.hover {
+                    let alpha = if state.pressed {
+                        PRESSED_ALPHA
+                    } else {
+                        HOVER_ALPHA
+                    };
+                    f.list.fill(area, p.text.with_alpha(alpha));
+                }
+                (button.glyph(), WINDOW_GLYPH)
+            }
         };
-        f.list.icon(area, glyph, t.icon(scale::ICON_SMALL), ink);
+        f.list.icon(area, glyph, t.icon(size), ink);
         if state.focused {
             focus_outline(&mut f.list, area, ink, t);
         }
@@ -109,8 +128,8 @@ mod tests {
     }
 
     #[test]
-    fn window_buttons_are_46_by_32_and_app_buttons_square() {
-        assert_eq!(close().size(&dark()), (46, 32));
+    fn window_buttons_are_48_by_32_and_app_buttons_square() {
+        assert_eq!(close().size(&dark()), (48, 32));
         let app: IconButton<'_, u32> = IconButton {
             kind: IconKind::App(fx_assets::icons::PLUS),
             name: "New",
@@ -121,7 +140,7 @@ mod tests {
 
     #[test]
     fn close_is_red_only_under_the_pointer() {
-        let area = Rect::new(0, 0, 46, 32);
+        let area = Rect::new(0, 0, 48, 32);
         let red = dark().palette.close_hover;
         let idle = frame(|f| close().draw(f, &M, &dark(), area, State::IDLE));
         assert!(!idle.list.uses(red));
@@ -131,7 +150,7 @@ mod tests {
 
     #[test]
     fn focus_draws_an_inset_outline_in_the_text_colour() {
-        let area = Rect::new(0, 0, 46, 32);
+        let area = Rect::new(0, 0, 48, 32);
         let f = frame(|f| close().draw(f, &M, &dark(), area, State::FOCUSED));
         let ink = dark().palette.text;
         assert_eq!(f.list.fills().filter(|f| f.1 == ink).count(), 4);
@@ -140,7 +159,7 @@ mod tests {
 
     #[test]
     fn it_says_its_name_and_state_to_assistive_tech() {
-        let area = Rect::new(0, 0, 46, 32);
+        let area = Rect::new(0, 0, 48, 32);
         let f = frame(|f| close().draw(f, &M, &dark(), area, State::IDLE));
         assert_eq!(first_node(&f).0, "Close");
         assert_eq!(f.hits[0].target, 3);

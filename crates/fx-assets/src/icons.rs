@@ -12,8 +12,10 @@ macro_rules! icons {
 icons! {
     /// Minimise.
     MINUS = "minus", '\u{e11c}';
-    /// Maximise and restore; filled, the stop icon.
+    /// Maximise; filled, the stop icon.
     SQUARE = "square", '\u{e167}';
+    /// Restore.
+    COPY = "copy", '\u{e09e}';
     /// Close.
     X = "x", '\u{e1b2}';
     /// Show the side panel.

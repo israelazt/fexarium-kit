@@ -43,6 +43,6 @@ mod tests {
         }
         assert_eq!(px(0.2, 1.0), 1, "never nothing");
         assert_eq!(HEIGHT_COMPACT, 48.0);
-        assert_eq!(WINDOW_BUTTON_WIDTH, 46.0);
+        assert_eq!(WINDOW_BUTTON_WIDTH, 48.0);
     }
 }

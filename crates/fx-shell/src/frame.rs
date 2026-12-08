@@ -117,7 +117,7 @@ pub fn frame(area: Rect, t: &Theme, parts: Parts) -> ShellSlots {
     }
 }
 
-/// The three window buttons: 46 × 32 px each, together, at the top right of the header.
+/// The three window buttons: 48 × 32 px each, together, at the top right of the header.
 pub(crate) fn window_button_rects(header: Rect, t: &Theme) -> [Rect; 3] {
     if header.is_empty() {
         return [Rect::new(header.x, header.y, 0, 0); 3];
@@ -167,10 +167,10 @@ mod tests {
     }
 
     #[test]
-    fn window_buttons_are_46_by_32_and_touch() {
+    fn window_buttons_are_48_by_32_and_touch() {
         let window = Rect::new(0, 0, 960, 540);
         let [a, b, c] = frame(window, &Theme::dark(1.0), ALL).buttons;
-        assert!([a, b, c].iter().all(|r| (r.w, r.h, r.y) == (46, 32, 0)));
+        assert!([a, b, c].iter().all(|r| (r.w, r.h, r.y) == (48, 32, 0)));
         assert_eq!((a.right(), b.right(), c.right()), (b.x, c.x, 960));
     }
 }

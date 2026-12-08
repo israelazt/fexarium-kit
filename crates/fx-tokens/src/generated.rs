@@ -91,8 +91,8 @@ pub const HEIGHT_MEDIUM: f32 = 64.0;
 pub const HEIGHT_PRIMARY: f32 = 96.0;
 /// `height_status`, 2rem, in logical pixels.
 pub const HEIGHT_STATUS: f32 = 32.0;
-/// `window_button_width`, 46px, in logical pixels.
-pub const WINDOW_BUTTON_WIDTH: f32 = 46.0;
+/// `window_button_width`, 48px, in logical pixels.
+pub const WINDOW_BUTTON_WIDTH: f32 = 48.0;
 /// `stroke_mark`, 4px, in logical pixels.
 pub const STROKE_MARK: f32 = 4.0;
 /// `stroke_frame`, 3px, in logical pixels.
