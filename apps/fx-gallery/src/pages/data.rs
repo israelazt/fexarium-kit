@@ -1,15 +1,14 @@
 //! Status pieces, data pieces and the logo.
 
-use fx_ui::arena::logo::Ink;
 use fx_ui::arena::{
-    Badge, BadgeKind, Card, FaultBanner, ListRow, Logo, LogoArt, LogoInk, Meter, Progress, Queue,
+    Badge, BadgeKind, Card, FaultBanner, ListRow, Logo, LogoInk, Meter, Progress, Queue,
     SourceState, StatusDot, Toast,
 };
 use fx_ui::assets::icons;
 use fx_ui::draw::Rect;
 use fx_ui::tokens::scale;
 
-use super::{id, Canvas};
+use super::{brand, id, Canvas};
 
 pub fn status(c: &mut Canvas<'_>) {
     c.heading("FaultBanner");
@@ -140,45 +139,16 @@ fn cards(c: &mut Canvas<'_>) {
     }
 }
 
-/// A made-up mark: the kit has no logos of its own.
-const SAMPLE_FULL: LogoArt = LogoArt {
-    width: 184.0,
-    height: 100.0,
-    parts: &[
-        (
-            &[[0.0, 100.0], [40.0, 100.0], [86.0, 0.0], [46.0, 0.0]],
-            Ink::Letter,
-        ),
-        (
-            &[[98.0, 100.0], [138.0, 100.0], [184.0, 0.0], [144.0, 0.0]],
-            Ink::Letter,
-        ),
-        (
-            &[[54.0, 100.0], [84.0, 100.0], [101.0, 64.0], [71.0, 64.0]],
-            Ink::Stripe,
-        ),
-    ],
-};
-
-/// The gallery's mark, for the header.
-pub fn sample_logo() -> Logo<'static> {
-    Logo {
-        full: &SAMPLE_FULL,
-        compact: &SAMPLE_FULL,
-        ink: LogoInk::Theme,
-    }
-}
-
 pub fn logo(c: &mut Canvas<'_>) {
     c.heading("Logo: the only piece with diagonals");
     for height in [24.0, 32.0, 96.0, 192.0] {
         let h = c.t.px(height);
         let (row, rest) = c.area.split_top(h);
         c.area = rest.split_top(c.t.px(scale::SPACE_2)).1;
-        sample_logo().draw(c.f, c.t, row.x, row.y, h);
+        brand::logo().draw(c.f, c.t, row.x, row.y, h);
         let mono = Logo {
             ink: LogoInk::Mono(c.t.palette.text),
-            ..sample_logo()
+            ..brand::logo()
         };
         mono.draw(c.f, c.t, row.x + c.t.rem(30.0), row.y, h);
     }

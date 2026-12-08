@@ -3,6 +3,7 @@
 //! Nothing here allocates once the frame has its capacity (the zero-allocation test depends
 //! on it): texts are constants or already formatted in [`Ui`].
 
+mod brand;
 mod controls;
 mod data;
 mod foundations;
@@ -268,7 +269,7 @@ fn header(f: &mut Frame<u32>, m: &dyn Measure, t: &Theme, ui: &Ui, area: Rect) {
         _ => None,
     });
     let header = Header {
-        logo: Some(data::sample_logo()),
+        logo: Some(brand::logo()),
         brand: "Fexarium Kit",
         links: Links::Modes(&[]),
         active: 0,

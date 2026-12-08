@@ -11,7 +11,7 @@ use fx_ui::shell::{
 };
 use fx_ui::tokens::scale;
 
-use super::{data, id, Canvas};
+use super::{brand, id, Canvas};
 
 const MODES: [Choice<'static, u32>; 2] = [
     Choice {
@@ -79,7 +79,7 @@ fn header(c: &mut Canvas<'_>, area: Rect) {
         target: id::PANEL,
     }];
     let header = Header {
-        logo: Some(data::sample_logo()),
+        logo: Some(brand::logo()),
         brand: "Example",
         links: Links::Modes(&MODES),
         active: 0,

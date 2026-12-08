@@ -2,9 +2,9 @@
 
 Every release says what it brings and, when it breaks something, **what users must change** to upgrade.
 
-## Unreleased (0.1.0)
+## 0.1.0 (2026-12-07)
 
-First code.
+First release. Needs Rust 1.99.
 
 - `fx-draw`: the draw contract (`DrawList`, `Frame`, hit areas, accessibility nodes, `Measure`) and the rule for a primary and a secondary text.
 - `fx-tokens`: dark and light palettes, scale, type scale and motion, generated from `design/system/tokens.json`.
@@ -14,3 +14,4 @@ First code.
 - `fx-paint-win`: the Direct2D painter, with text caching, skipped frames, snapshots and PNG.
 - `fx-ui` and `fx-win`: the two crates to depend on.
 - `fx-gallery`: every piece in a window or as images, reference images, benches and examples.
+- The brand of the kit in `assets/brand/`.

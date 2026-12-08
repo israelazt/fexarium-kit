@@ -15,7 +15,9 @@ use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
 use winit::keyboard::{Key, NamedKey};
 use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
-use winit::window::{CursorIcon, ResizeDirection, Window, WindowId};
+#[cfg(windows)]
+use winit::window::Icon;
+use winit::window::{CursorIcon, ResizeDirection, Window, WindowAttributes, WindowId};
 
 use crate::Options;
 
@@ -50,6 +52,23 @@ fn handle(window: &Window) -> Result<isize, String> {
     }
 }
 
+/// The icon `build.rs` put in the executable, for the taskbar and Alt+Tab.
+#[cfg(windows)]
+fn branded(attributes: WindowAttributes) -> WindowAttributes {
+    use winit::dpi::PhysicalSize;
+    use winit::platform::windows::{IconExtWindows, WindowAttributesExtWindows};
+    // 32 px: up to that size the resource holds the simplified drawing.
+    let icon = Icon::from_resource(1, Some(PhysicalSize::new(32, 32))).ok();
+    attributes
+        .with_window_icon(icon.clone())
+        .with_taskbar_icon(icon)
+}
+
+#[cfg(not(windows))]
+fn branded(attributes: WindowAttributes) -> WindowAttributes {
+    attributes
+}
+
 const fn direction(edge: Edge) -> ResizeDirection {
     match edge {
         Edge::Left => ResizeDirection::West,
@@ -70,6 +89,7 @@ impl Gallery {
             .with_decorations(false)
             .with_inner_size(LogicalSize::new(1280.0, 800.0))
             .with_min_inner_size(LogicalSize::new(960.0, 600.0));
+        let attributes = branded(attributes);
         let window = events
             .create_window(attributes)
             .map_err(|e| e.to_string())?;

@@ -182,7 +182,8 @@ fn offenders(files: &[(String, String)], needles: &[&str]) -> Vec<String> {
 fn nothing_prints() {
     // The gallery is a command line tool: what it says goes through `say.rs`.
     let mut files = product_files();
-    files.retain(|(p, _)| p != "apps/fx-gallery/src/say.rs");
+    // A build script talks to cargo by printing.
+    files.retain(|(p, _)| p != "apps/fx-gallery/src/say.rs" && p != "apps/fx-gallery/build.rs");
     let found = offenders(&files, &["println!(", "eprintln!(", "print!(", "eprint!("]);
     assert!(found.is_empty(), "do not print:\n{found:#?}");
 }
