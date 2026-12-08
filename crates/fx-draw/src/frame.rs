@@ -67,6 +67,8 @@ pub struct Frame<T> {
     pub access: Vec<Access>,
     /// When to build the next frame if there is no input: `None` means never.
     pub next_wake: Option<Duration>,
+    /// How many hits at the end of `hits` belong to the upper layer.
+    upper_hits: usize,
 }
 
 impl<T> Default for Frame<T> {
@@ -76,6 +78,7 @@ impl<T> Default for Frame<T> {
             hits: Vec::new(),
             access: Vec::new(),
             next_wake: None,
+            upper_hits: 0,
         }
     }
 }
@@ -87,6 +90,7 @@ impl<T> Frame<T> {
         self.hits.clear();
         self.access.clear();
         self.next_wake = None;
+        self.upper_hits = 0;
     }
 
     /// Something animates: paint again in `after` at the latest.
@@ -94,11 +98,26 @@ impl<T> Frame<T> {
         self.next_wake = Some(self.next_wake.map_or(after, |now| now.min(after)));
     }
 
-    /// Records a clickable area.
+    /// Records a clickable area. What is in the upper layer stays over what is not, whatever
+    /// the order of the calls.
     pub fn hit(&mut self, area: Rect, target: T) {
-        if !area.is_empty() {
-            self.hits.push(Hit { area, target });
+        if area.is_empty() {
+            return;
         }
+        let hit = Hit { area, target };
+        if self.list.is_upper() {
+            self.upper_hits += 1;
+            self.hits.push(hit);
+        } else {
+            self.hits.insert(self.hits.len() - self.upper_hits, hit);
+        }
+    }
+
+    /// Draws into the upper layer: over everything else, both painted and pressed.
+    pub fn floating(&mut self, draw: impl FnOnce(&mut Self)) {
+        let was = self.list.set_upper(true);
+        draw(self);
+        self.list.set_upper(was);
     }
 
     /// Records an accessibility node.
@@ -131,6 +150,15 @@ mod tests {
         assert_eq!(frame.next_wake, Some(Duration::from_millis(16)));
         frame.clear();
         assert_eq!(frame.next_wake, None);
+    }
+
+    #[test]
+    fn a_floating_hit_stays_over_what_is_drawn_after_it() {
+        let mut frame: Frame<u8> = Frame::default();
+        let area = Rect::new(0, 0, 10, 10);
+        frame.floating(|f| f.hit(area, 1));
+        frame.hit(area, 2);
+        assert_eq!(crate::hit_at(&frame.hits, 5, 5), Some(1));
     }
 
     #[test]

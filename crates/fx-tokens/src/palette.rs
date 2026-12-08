@@ -84,6 +84,9 @@ palette! {
     scrim,
 }
 
+/// The white the guides ask for on `rec` and `close_hover`, in both themes.
+pub const WHITE: Rgba = Rgba::hex(0xFF_FF_FF);
+
 /// The WCAG contrast ratio of two opaque colours, from 1 to 21.
 pub fn contrast(a: Rgba, b: Rgba) -> f64 {
     let luminance = |color: Rgba| {
@@ -105,8 +108,6 @@ pub fn contrast(a: Rgba, b: Rgba) -> f64 {
 mod tests {
     use super::*;
     use crate::{DARK, LIGHT};
-
-    const WHITE: Rgba = Rgba::hex(0xFF_FF_FF);
 
     fn readable(theme: &str, pairs: &[(&str, Rgba, Rgba)]) {
         for (name, fg, bg) in pairs {

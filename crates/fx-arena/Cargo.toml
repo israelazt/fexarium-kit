@@ -1,0 +1,22 @@
+[package]
+name = "fx-arena"
+description = "The components of the Arena design system, drawn into a Fexarium Kit frame."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "design-system", "components", "immediate-mode"]
+categories = ["gui", "rendering"]
+
+[dependencies]
+fx-draw.workspace = true
+fx-tokens.workspace = true
+fx-assets.workspace = true
+
+[dev-dependencies]
+fx-draw = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

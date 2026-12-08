@@ -13,7 +13,7 @@ mod theme;
 mod type_scale;
 
 pub use generated::{DARK, LIGHT, SCRIM_ALPHA};
-pub use palette::{contrast, Palette};
+pub use palette::{contrast, Palette, WHITE};
 pub use scale::{px, rem};
 pub use theme::{Mode, Theme};
 pub use type_scale::{

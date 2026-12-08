@@ -136,6 +136,16 @@ impl DrawList {
         Floating { list: self, was }
     }
 
+    /// Chooses the layer written from now on and returns the one before.
+    pub(crate) fn set_upper(&mut self, upper: bool) -> bool {
+        std::mem::replace(&mut self.upper, upper)
+    }
+
+    /// Whether the upper layer is being written.
+    pub(crate) fn is_upper(&self) -> bool {
+        self.upper
+    }
+
     /// The text of a range.
     pub fn str(&self, span: Span) -> &str {
         self.text.get(span.range()).unwrap_or("")

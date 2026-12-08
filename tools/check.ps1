@@ -18,6 +18,7 @@ $env:RUSTDOCFLAGS = '-D warnings'
 Invoke-Step 'docs' { cargo doc --workspace --no-deps --all-features }
 
 # Paths with a user folder, personal mail or the author's name. The public handle is fine.
-$found = git grep -n -I -i -E 'users[\\/]+israel|@gmail\.|israel([^a]|$)' -- . ':!tools/check.ps1'
+# Third-party licence texts are kept verbatim, with the addresses of their authors.
+$found = git grep -n -I -i -E 'users[\\/]+israel|@gmail\.|israel([^a]|$)' -- . ':!tools/check.ps1' ':!**/LICENSE-*.txt'
 if ($found) { Write-Host 'FAILED: personal data in tracked files'; $found; exit 1 }
 Write-Host 'ALL GREEN'
