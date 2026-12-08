@@ -1,0 +1,20 @@
+[package]
+name = "fx-tokens"
+description = "The Arena style of Fexarium Kit as data: palettes, scale, text styles and motion."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "design-system", "design-tokens"]
+categories = ["gui", "rendering"]
+
+[dependencies]
+fx-draw.workspace = true
+
+[dev-dependencies]
+fx-draw = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
