@@ -1,6 +1,10 @@
 //! Helpers for tests, behind the `testing` feature: a measurer with round numbers and ways to
 //! look into a draw list.
 
+mod reference;
+
+pub use reference::reference_lists;
+
 use crate::{Draw, DrawList, Font, Measure, Metrics, Rect, Rgba, TextRun};
 
 /// Every letter is half as wide as the size of the font, plus its tracking. Ascent 0.8, descent

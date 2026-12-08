@@ -1,0 +1,20 @@
+[package]
+name = "fx-gallery"
+description = "Every piece of Fexarium Kit on screen, and the measurements of its budgets."
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fx-ui = { workspace = true, features = ["mono", "extended-scripts"] }
+fx-win = { workspace = true, features = ["mono", "extended-scripts"] }
+winit.workspace = true
+
+[dev-dependencies]
+fx-win = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

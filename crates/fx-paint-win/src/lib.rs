@@ -9,6 +9,8 @@
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;
 
+#[cfg(all(windows, feature = "testing"))]
+pub mod bench;
 pub mod compare;
 
 #[cfg(windows)]
