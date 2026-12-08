@@ -9,7 +9,7 @@
 
 A small, fast immediate-mode UI kit for Rust, with an opinionated design system called **Arena**: straight rectangles, no shadows, Saira Condensed, Lucide icons, and a 4 px bar for whatever is active. It is the shared interface of the [Fexarium](https://github.com/israelazt/fexarium) apps, and it is meant to be useful to anyone else too.
 
-> **Status: `0.1.0`, the first release. Not yet on crates.io:** depend on the tag (see below). The crates build, are tested and run; as a `0.x`, the API may still change between releases.
+> **Status: `0.1.1`. Not yet on crates.io:** depend on the tag (see below). The crates build, are tested and run; as a `0.x`, the API may still change between releases.
 
 | Dark | Light |
 |---|---|
@@ -49,8 +49,8 @@ Until it is on crates.io, depend on the release tag:
 
 ```toml
 [dependencies]
-fx-ui  = { git = "https://github.com/israelazt/fexarium-kit", tag = "v0.1.0" }
-fx-win = { git = "https://github.com/israelazt/fexarium-kit", tag = "v0.1.0" }
+fx-ui  = { git = "https://github.com/israelazt/fexarium-kit", tag = "v0.1.1" }
+fx-win = { git = "https://github.com/israelazt/fexarium-kit", tag = "v0.1.1" }
 winit  = "0.30"   # or any way you have of making a window
 ```
 

@@ -7,7 +7,7 @@ use crate::{Palette, TextStyle};
 /// The dark palette.
 pub const DARK: Palette = Palette {
     background: Rgba::hex(0x0A121A),
-    panel: Rgba::hex(0x142230),
+    panel: Rgba::hex(0x0D1822),
     panel2: Rgba::hex(0x22364A),
     line: Rgba::hex(0x2A4058),
     text: Rgba::hex(0xF2F8FB),
