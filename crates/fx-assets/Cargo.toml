@@ -1,0 +1,24 @@
+[package]
+name = "fx-assets"
+description = "The fonts of Fexarium Kit and the Lucide glyphs its components use, with their licenses."
+version.workspace = true
+edition.workspace = true
+license = "MIT AND OFL-1.1 AND ISC"
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "design-system", "fonts", "icons"]
+categories = ["gui", "rendering"]
+# The full fonts (assets/fonts/full) are only for cutting them again; they are not published.
+include = ["src/**", "assets/fonts/*.ttf", "LICENSE-*.txt", "Cargo.toml"]
+
+[features]
+# Inter Regular, for Greek and Cyrillic.
+extended-scripts = []
+# Iosevka Charon Mono, for paths, code and terminals.
+mono = []
+
+[dependencies]
+
+[lints]
+workspace = true
