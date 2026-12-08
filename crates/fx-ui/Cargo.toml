@@ -1,0 +1,27 @@
+[package]
+name = "fx-ui"
+description = "Fexarium Kit: an immediate-mode UI kit with its own design system. The portable half."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "gui", "design-system", "immediate-mode"]
+categories = ["gui"]
+
+[features]
+# Greek and Cyrillic (Inter) as a fallback font.
+extended-scripts = ["fx-assets/extended-scripts"]
+# The monospaced font (Iosevka) for code and terminals.
+mono = ["fx-assets/mono"]
+
+[dependencies]
+fx-draw.workspace = true
+fx-tokens.workspace = true
+fx-assets.workspace = true
+fx-arena.workspace = true
+fx-shell.workspace = true
+
+[lints]
+workspace = true

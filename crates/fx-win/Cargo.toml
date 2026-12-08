@@ -1,0 +1,25 @@
+[package]
+name = "fx-win"
+description = "Fexarium Kit: the Windows painter (Direct2D and DirectWrite)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "direct2d", "windows", "rendering"]
+categories = ["gui", "rendering"]
+
+[features]
+# Greek and Cyrillic (Inter) as a fallback font.
+extended-scripts = ["fx-paint-win/extended-scripts"]
+# The monospaced font (Iosevka).
+mono = ["fx-paint-win/mono"]
+# Counting allocator and image comparison, for tests.
+testing = ["fx-paint-win/testing"]
+
+[dependencies]
+fx-paint-win.workspace = true
+
+[lints]
+workspace = true

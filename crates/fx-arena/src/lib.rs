@@ -35,7 +35,7 @@ pub mod two_lines;
 
 pub use badge::{Badge, BadgeKind};
 pub use card::Card;
-pub use common::{label, text_width, Choice};
+pub use common::{active_bar, label, text_width, Choice};
 pub use fault_banner::FaultBanner;
 pub use field::Field;
 pub use focus::{focus_outline, FocusKey, FocusRing};

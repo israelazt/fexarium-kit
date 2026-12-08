@@ -1,0 +1,23 @@
+[package]
+name = "fx-shell"
+description = "The window frame of a Fexarium Kit app: header, status bar, side panel and action footer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "design-system", "window", "layout"]
+categories = ["gui", "rendering"]
+
+[dependencies]
+fx-draw.workspace = true
+fx-tokens.workspace = true
+fx-assets.workspace = true
+fx-arena.workspace = true
+
+[dev-dependencies]
+fx-draw = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

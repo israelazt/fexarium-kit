@@ -50,7 +50,7 @@ pub(crate) fn run(t: &Theme, style: TextStyle, color: Rgba) -> TextRun {
 }
 
 /// The 4 px bar glued to the bottom edge, inside the area: the mark of what is active.
-pub(crate) fn mark(list: &mut DrawList, area: Rect, t: &Theme) {
+pub fn active_bar(list: &mut DrawList, area: Rect, t: &Theme) {
     let h = t.px(scale::STROKE_MARK);
     list.fill(
         Rect::new(area.x, area.bottom() - h, area.w, h),

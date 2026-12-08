@@ -4,7 +4,7 @@
 use fx_draw::{AccessState, Frame, Measure, Rect, Role};
 use fx_tokens::{scale, Theme, DATA, ROW};
 
-use crate::common::{mark, run};
+use crate::common::{active_bar, run};
 use crate::two_lines::{self, TwoLines};
 use crate::{focus_outline, motion, State};
 
@@ -71,7 +71,7 @@ impl<T: Clone> ListRow<'_, T> {
         };
         two_lines::draw(&mut f.list, m, t, inner, &what);
         if self.current {
-            mark(&mut f.list, area, t);
+            active_bar(&mut f.list, area, t);
         }
         if state.focused {
             focus_outline(&mut f.list, area, ink, t);
