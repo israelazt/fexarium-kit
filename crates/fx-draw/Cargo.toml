@@ -1,0 +1,20 @@
+[package]
+name = "fx-draw"
+description = "The draw contract of Fexarium Kit: rectangles, colours, fonts, a draw list, hit areas and text measurement. No dependencies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["ui", "design-system", "immediate-mode"]
+categories = ["gui", "rendering"]
+
+[features]
+# FakeMeasure and helpers to inspect a draw list in tests.
+testing = []
+
+[dependencies]
+
+[lints]
+workspace = true
