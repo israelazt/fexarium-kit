@@ -106,12 +106,16 @@ Each one has its own guide with sizes, states and tokens.
 
 ## Rules carried from the apps
 
-- **Colour never informs on its own.** A state also has a word, a weight, a bar or a shape.
-- **Nothing moves when a state changes.** Labels are measured in their heaviest weight, bars have their room reserved and figures are tabular.
-- **A control that does not answer looks it:** no hover, no focus, `text_secondary`.
-- **A layer that hides** leaves after 3 s towards its nearest edge in 220 ms, takes no input while leaving, and stays while dragged or focused.
-- **A notice never asks for the focus.** A toast takes no clicks.
-- **Narrow windows:** the status goes before the modes, and footers take two rows before an action is cut.
+Rules the apps already followed that the sections above did not say. The number in brackets is the rule's origin. Where one disagreed with this guide, the guide won.
+
+- **Tabular figures** are padded to the width of the widest one when the font has none of its own. (V4)
+- **The window** is dragged from anywhere in the header that is not a control, including the background between its two pieces; a double click there maximises or restores. It resizes from a 6px border. (V6)
+- **When the height is not enough,** the main column scrolls and brings the focus into view; header and footer stay. Text is not cut. (V7)
+- **A new toast replaces the one showing.** It takes no clicks and no focus. (V15)
+- **Shortcuts do not act** while the focus is in a text field or an open dialog. (V16)
+- **The pointer's 75 % is a mix** with the colour underneath, not transparency. (V17)
+- **The focus outline shows only** when the focus arrived by keyboard. (V18)
+- **Nothing is painted at rest.** A window paints when what it shows changes; live meters and playheads ask for 30 frames a second at most. (V19)
 
 ## In the code
 
